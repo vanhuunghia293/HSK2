@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import hskData from './data/hsks.json';
 import readingData from './data/readingData.json';
 import ReadingSection from './components/ReadingSection';
+import ExerciseSection from './components/ExerciseSection';
 import { pinyin } from 'pinyin-pro';
 import './index.css';
 
@@ -318,108 +319,8 @@ const App = () => {
           )}
 
           {activeTab === 'EXERCISE' && (
-            <div className="max-w-3xl mx-auto space-y-12">
-              {lessonData?.exercises?.length > 0 ? (
-                lessonData.exercises.map((ex, idx) => (
-                  <div key={idx} className="space-y-8">
-                    {/* Exercise Type Header */}
-                    <div className="flex items-center gap-4">
-                      <div className="h-px flex-1 bg-slate-100" />
-                      <span className="text-[10px] font-bold text-slate-300 uppercase tracking-[0.3em] whitespace-nowrap">
-                        {ex.title || `Phần ${idx + 1}`}
-                      </span>
-                      <div className="h-px flex-1 bg-slate-100" />
-                    </div>
-
-                    {/* Word Bank / Options Card */}
-                    {ex.options && (
-                      <div className="bg-blue-50/30 border border-blue-100/50 p-6 rounded-3xl">
-                        <span className="text-[10px] font-bold text-blue-400 uppercase tracking-widest block mb-4">Danh sách cho sẵn</span>
-                        <div className="flex flex-wrap gap-2">
-                          {ex.options.split('|').map((opt, i) => (
-                            <span key={i} className="bg-white px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 border border-blue-100/50 shadow-sm">
-                              {opt.trim()}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Match Options Card */}
-                    {ex.type === 'match' && ex.options && !ex.options.includes('|') && (
-                       <div className="bg-emerald-50/30 border border-emerald-100/50 p-6 rounded-3xl">
-                         <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-widest block mb-4">Các câu trả lời lựa chọn</span>
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                           {ex.options.split('\n').map((opt, i) => (
-                             <div key={i} className="bg-white p-3 rounded-xl border border-emerald-100 text-sm leading-relaxed text-slate-700 shadow-sm">
-                               {opt.trim()}
-                             </div>
-                           ))}
-                         </div>
-                       </div>
-                    )}
-
-                    {/* Questions List */}
-                    <div className="grid grid-cols-1 gap-4">
-                      {(ex.questions || [ex]).map((q, qIdx) => (
-                        <div key={qIdx} className="group bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 hover:border-blue-100 transition-all hover:shadow-lg hover:shadow-slate-200/20">
-                          <div className="flex flex-col gap-4">
-                            <div className="flex items-start justify-between gap-4">
-                              <div className="space-y-4 flex-1">
-                                <div className="flex items-center gap-3">
-                                  <span className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-xs font-bold text-slate-400 border border-slate-100">
-                                    {q.id || qIdx + 1}
-                                  </span>
-                                  {q.pinyin && <p className="text-xs font-medium text-blue-400 italic font-mono">{q.pinyin}</p>}
-                                </div>
-                                <h4 className="text-xl md:text-2xl font-bold tracking-tight text-slate-800 leading-snug">
-                                  {q.text || q.question}
-                                </h4>
-                              </div>
-                            </div>
-                            
-                            <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-50">
-                              <input 
-                                type="text" 
-                                placeholder="Đáp án (A, B, C...)"
-                                onKeyDown={(ev) => {
-                                  if (ev.key === 'Enter') {
-                                    const val = ev.target.value.toUpperCase();
-                                    const ans = (q.answer || "").toUpperCase();
-                                    if (ans.includes('/') ? ans.split(' / ').includes(val) : val === ans) {
-                                      alert("Chính xác! 🎉");
-                                    } else {
-                                      alert(`Đáp án đúng là: ${q.answer}`);
-                                    }
-                                  }
-                                }}
-                                className="sm:w-40 bg-slate-50 border border-transparent rounded-xl px-4 py-3 focus:bg-white focus:ring-2 focus:ring-blue-500 transition-all font-bold text-center uppercase tracking-widest"
-                              />
-                              <button 
-                                onClick={(ev) => {
-                                  const input = ev.target.previousSibling;
-                                  const val = input.value.toUpperCase();
-                                  const ans = (q.answer || "").toUpperCase();
-                                  if (ans.includes('/') ? ans.split(' / ').includes(val) : val === ans) {
-                                    alert("Chính xác! 🎉");
-                                  } else {
-                                    alert(`Đáp án đúng là: ${q.answer}`);
-                                  }
-                                }}
-                                className="flex-1 bg-slate-900 text-white rounded-xl font-bold py-3 hover:bg-blue-600 transition-all"
-                              >
-                                Kiểm tra
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="text-center py-20 text-slate-300 italic">Bài tập đang được soạn thảo...</div>
-              )}
+            <div className="max-w-5xl mx-auto">
+              <ExerciseSection levelId={currentLevelId} />
             </div>
           )}
 

@@ -1,0 +1,55 @@
+{
+  "HSK 1": [
+    {
+      "id": "1",
+      "title": "Bài 1: 你好",
+      "sections": [
+        {
+          "type": "LISTENING",
+          "title": "Phần 1: Nghe và chọn hình đúng",
+          "questions": [
+            {
+              "id": "L1",
+              "question_type": "MATCH",
+              "instruction": "Nghe và chọn hình ảnh tương ứng",
+              "audio_url": "01-1.mp3",
+              "image_url": "hsk1_l1_q1.jpg",
+              "options": ["A", "B", "C", "D"],
+              "correct_answer": "A"
+            },
+            {
+              "id": "L2",
+              "question_type": "TRUE_FALSE",
+              "instruction": "Nghe và xác định Đúng (V) hay Sai (X)",
+              "audio_url": "01-2.mp3",
+              "content": "你好 (Nǐhǎo)",
+              "correct_answer": "TRUE"
+            }
+          ]
+        },
+        {
+          "type": "READING",
+          "title": "Phần 2: Đọc hiểu",
+          "questions": [
+            {
+              "id": "R1",
+              "question_type": "MATCH",
+              "instruction": "Nhìn hình và chọn từ tương ứng",
+              "image_url": "hsk1_l1_q3.jpg",
+              "options": ["A. 你 (Nǐ)", "B. 好 (Hǎo)", "C. 您 (Nín)"],
+              "correct_answer": "A"
+            },
+            {
+              "id": "R2",
+              "question_type": "MULTIPLE_CHOICE",
+              "instruction": "Chọn đáp án đúng nhất để hoàn thành câu",
+              "content": "A: 你好！ B: _____",
+              "options": ["A. 谢谢 (Xièxie)", "B. 你好 (Nǐhǎo)", "C. 再见 (Zàijiàn)"],
+              "correct_answer": "B"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
